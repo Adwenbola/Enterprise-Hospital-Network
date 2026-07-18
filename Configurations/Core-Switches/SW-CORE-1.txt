@@ -1,0 +1,529 @@
+Building configuration...
+
+Current configuration : 12311 bytes
+!
+version 12.2(37)SE1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname SW-CORE-1
+!
+!
+enable secret 5 $1$mERr$z4/YC2WlSjMqYvhjW1Uf11
+!
+!
+!
+clock timezone CEST 2
+!
+!
+!
+ip routing
+!
+!
+!
+!
+username poka privilege 15 secret 5 $1$mERr$ffGNfqfnZBari/IS.0hAh.
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip dhcp snooping vlan 10,20,30,40,50,60,70,80,100,110,120,130,140,150,160,170
+ip dhcp snooping
+!
+ip ssh version 2
+no ip domain-lookup
+ip domain-name tdh.local
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,80,100,120,150,170,200 priority 24576
+spanning-tree vlan 40,50,60,70,110,130,140,160 priority 28672
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/1
+ description INTER-CORE-TRUNK
+ ip arp inspection trust
+ ip dhcp snooping trust
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,80,100,110,120,130,140,150,160,170,200,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ description UNUSED-BACKUP-INTER-CORE-LINK
+ switchport trunk encapsulation dot1q
+ shutdown
+!
+interface FastEthernet0/3
+ description UPLINK-TO-ACCESS-SWITCHES
+ ip arp inspection trust
+ ip dhcp snooping trust
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,80,100,110,120,130,140,150,160,170,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/4
+ description UPLINK-TO-ACCESS-SWITCHES
+ ip arp inspection trust
+ ip dhcp snooping trust
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,80,100,110,120,130,140,150,160,170,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/5
+ description UPLINK-TO-ACCESS-SWITCHES
+ ip arp inspection trust
+ ip dhcp snooping trust
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,80,100,110,120,130,140,150,160,170,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/6
+ description UPLINK-TO-ACCESS-SWITCHES
+ ip arp inspection trust
+ ip dhcp snooping trust
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,80,100,110,120,130,140,150,160,170,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/7
+ description UPLINK-TO-ACCESS-SWITCHES
+ ip arp inspection trust
+ ip dhcp snooping trust
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,80,100,110,120,130,140,150,160,170,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/8
+ description UPLINK-TO-ACCESS-SWITCHES
+ ip arp inspection trust
+ ip dhcp snooping trust
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,80,100,110,120,130,140,150,160,170,999
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/9
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/10
+ description PRIMARY-HOSPITAL-SERVER
+ ip arp inspection trust
+ ip dhcp snooping trust
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/11
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/12
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/13
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/14
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/15
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/16
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/17
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/18
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/19
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/20
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/21
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/22
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/23
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/24
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/1
+ no switchport
+ ip address 10.255.255.1 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ description MGMT-GATEWAY
+ mac-address 00e0.a397.9901
+ ip address 10.10.10.2 255.255.255.0
+ standby version 2
+ standby 10 ip 10.10.10.1
+ standby 10 priority 110
+ standby 10 preempt
+!
+interface Vlan20
+ description SERVERS-GATEWAY
+ mac-address 00e0.a397.9902
+ ip address 10.10.20.2 255.255.255.0
+ standby version 2
+ standby 20 ip 10.10.20.1
+ standby 20 priority 110
+ standby 20 preempt
+!
+interface Vlan30
+ mac-address 00e0.a397.9903
+ ip address 10.10.30.2 255.255.255.0
+ ip helper-address 10.10.20.10
+ standby version 2
+ standby 30 ip 10.10.30.1
+ standby 30 priority 110
+ standby 30 preempt
+!
+interface Vlan40
+ mac-address 00e0.a397.9904
+ ip address 10.10.40.2 255.255.255.0
+ standby version 2
+!
+interface Vlan50
+ mac-address 00e0.a397.9905
+ ip address 10.10.50.2 255.255.255.0
+ standby version 2
+!
+interface Vlan60
+ mac-address 00e0.a397.9906
+ ip address 10.10.60.2 255.255.255.0
+ ip helper-address 10.10.20.10
+ standby version 2
+ standby 60 ip 10.10.60.1
+ standby 60 priority 90
+ standby 60 preempt
+!
+interface Vlan70
+ mac-address 00e0.a397.9907
+ ip address 10.10.70.2 255.255.255.0
+ ip helper-address 10.10.20.10
+ ip access-group ACL-GUEST in
+ standby version 2
+ standby 70 ip 10.10.70.1
+ standby 70 priority 90
+ standby 70 preempt
+!
+interface Vlan80
+ mac-address 00e0.a397.9908
+ ip address 10.10.80.2 255.255.255.0
+ standby version 2
+!
+interface Vlan100
+ description DOCTORS-GATEWAY
+ mac-address 00e0.a397.9909
+ ip address 10.10.100.2 255.255.255.0
+ ip helper-address 10.10.20.10
+ ip access-group ACL-DOCTORS in
+ standby version 2
+ standby 100 ip 10.10.100.1
+ standby 100 priority 110
+ standby 100 preempt
+!
+interface Vlan110
+ description NURSES-GATEWAY
+ mac-address 00e0.a397.990a
+ ip address 10.10.110.2 255.255.255.0
+ ip helper-address 10.10.20.10
+ ip access-group ACL-NURSES in
+ standby version 2
+ standby 110 ip 10.10.110.1
+ standby 110 priority 90
+ standby 110 preempt
+!
+interface Vlan120
+ mac-address 00e0.a397.990b
+ ip address 10.10.120.2 255.255.255.0
+ ip helper-address 10.10.20.10
+ ip access-group ACL-LAB in
+ standby version 2
+ standby 120 ip 10.10.120.1
+ standby 120 priority 110
+ standby 120 preempt
+!
+interface Vlan130
+ mac-address 00e0.a397.990c
+ ip address 10.10.130.2 255.255.255.0
+ ip helper-address 10.10.20.10
+ ip access-group ACL-PHARMACY in
+ standby version 2
+ standby 130 ip 10.10.130.1
+ standby 130 priority 90
+ standby 130 preempt
+!
+interface Vlan140
+ mac-address 00e0.a397.990d
+ ip address 10.10.140.2 255.255.255.0
+ ip helper-address 10.10.20.10
+ ip access-group ACL-FINANCE in
+ standby version 2
+ standby 140 ip 10.10.140.1
+ standby 140 priority 90
+ standby 140 preempt
+!
+interface Vlan150
+ mac-address 00e0.a397.990e
+ ip address 10.10.150.2 255.255.255.0
+ ip helper-address 10.10.20.10
+ ip access-group ACL-ADMIN in
+ standby version 2
+ standby 150 ip 10.10.150.1
+ standby 150 priority 110
+ standby 150 preempt
+!
+interface Vlan160
+ mac-address 00e0.a397.990f
+ ip address 10.10.160.2 255.255.255.0
+ ip helper-address 10.10.20.10
+ ip access-group ACL-RADIOLOGY in
+ standby version 2
+ standby 160 ip 10.10.160.1
+ standby 160 priority 90
+ standby 160 preempt
+!
+interface Vlan170
+ mac-address 00e0.a397.9910
+ ip address 10.10.170.2 255.255.255.0
+ ip helper-address 10.10.20.10
+ standby version 2
+ standby 170 ip 10.10.170.1
+ standby 170 priority 110
+ standby 170 preempt
+!
+interface Vlan200
+ description OSPF-TRANSIT-TO-SW-CORE-2
+ mac-address 00e0.a397.9911
+ ip address 10.255.255.9 255.255.255.252
+!
+router ospf 10
+ router-id 1.1.1.1
+ log-adjacency-changes
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+ no passive-interface Vlan200
+ network 10.10.0.0 0.0.255.255 area 0
+ network 10.255.255.0 0.0.0.3 area 0
+ network 10.255.255.8 0.0.0.3 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list extended ACL-GUEST
+ remark ALLOW-DHCP
+ permit udp any eq bootpc any eq bootps
+ remark ALLOW-GUEST-GATEWAY
+ permit icmp 10.10.70.0 0.0.0.255 host 10.10.70.1
+ remark ALLOW-INTERNAL-DNS-SERVER
+ permit udp 10.10.70.0 0.0.0.255 host 10.10.20.10 eq domain
+ permit tcp 10.10.70.0 0.0.0.255 host 10.10.20.10 eq domain
+ remark BLOCK-HOSPITAL-NETWORKS
+ deny ip 10.10.70.0 0.0.0.255 10.10.0.0 0.0.255.255
+ remark ALLOW-INTERNET
+ permit ip 10.10.70.0 0.0.0.255 any
+ip access-list standard MGMT-SSH
+ permit 10.10.170.0 0.0.0.255
+ip access-list extended ACL-DOCTORS
+ remark DHCP
+ permit udp any eq bootpc any eq bootps
+ remark DNS
+ permit udp any host 10.10.20.10 eq domain
+ permit tcp any host 10.10.20.10 eq domain
+ remark EMR
+ permit ip any host 10.10.20.10
+ remark Block Backup
+ deny ip any host 10.10.20.11
+ remark Allow everything else
+ permit ip any any
+ip access-list extended ACL-NURSES
+ remark ALLOW-DHCP
+ permit udp any eq bootpc any eq bootps
+ remark ALLOW-DNS
+ permit udp any host 10.10.20.10 eq domain
+ permit tcp any host 10.10.20.10 eq domain
+ remark ALLOW-EMR
+ permit ip any host 10.10.20.10
+ remark BLOCK-BACKUP
+ deny ip any host 10.10.20.11
+ remark ALLOW-OTHER-PERMITTED-TRAFFIC
+ permit ip any any
+ip access-list extended ACL-LAB
+ remark ALLOW-DHCP
+ permit udp any eq bootpc any eq bootps
+ remark ALLOW-DNS
+ permit udp any host 10.10.20.10 eq domain
+ permit tcp any host 10.10.20.10 eq domain
+ remark ALLOW-EMR
+ permit ip any host 10.10.20.10
+ remark BLOCK-BACKUP
+ deny ip any host 10.10.20.11
+ remark ALLOW-OTHER-PERMITTED-TRAFFIC
+ permit ip any any
+ip access-list extended ACL-PHARMACY
+ remark ALLOW-DHCP
+ permit udp any eq bootpc any eq bootps
+ remark ALLOW-DNS
+ permit udp any host 10.10.20.10 eq domain
+ permit tcp any host 10.10.20.10 eq domain
+ remark ALLOW-EMR
+ permit ip any host 10.10.20.10
+ remark BLOCK-BACKUP
+ deny ip any host 10.10.20.11
+ remark ALLOW-OTHER-PERMITTED-TRAFFIC
+ permit ip any any
+ip access-list extended ACL-FINANCE
+ remark ALLOW-DHCP
+ permit udp any eq bootpc any eq bootps
+ remark ALLOW-DNS
+ permit udp any host 10.10.20.10 eq domain
+ permit tcp any host 10.10.20.10 eq domain
+ remark ALLOW-EMR-FINANCE-MODULE
+ permit ip any host 10.10.20.10
+ remark BLOCK-BACKUP
+ deny ip any host 10.10.20.11
+ remark ALLOW-OTHER-PERMITTED-TRAFFIC
+ permit ip any any
+ip access-list extended ACL-ADMIN
+ remark ALLOW-DHCP
+ permit udp any eq bootpc any eq bootps
+ remark ALLOW-DNS
+ permit udp any host 10.10.20.10 eq domain
+ permit tcp any host 10.10.20.10 eq domain
+ remark ALLOW-EMR-REGISTRATION-MODULE
+ permit ip any host 10.10.20.10
+ remark BLOCK-BACKUP
+ deny ip any host 10.10.20.11
+ remark ALLOW-OTHER-PERMITTED-TRAFFIC
+ permit ip any any
+ip access-list extended ACL-RADIOLOGY
+ remark ALLOW-DHCP
+ permit udp any eq bootpc any eq bootps
+ remark ALLOW-DNS
+ permit udp any host 10.10.20.10 eq domain
+ permit tcp any host 10.10.20.10 eq domain
+ remark ALLOW-EMR
+ permit ip any host 10.10.20.10
+ remark BLOCK-BACKUP
+ deny ip any host 10.10.20.11
+ remark ALLOW-OTHER-PERMITTED-TRAFFIC
+ permit ip any any
+!
+banner login ^CAUTHORISED ACCESS ONLY: TAIN DISTRICT HOSPITAL.^C
+!
+!
+!
+!
+snmp-server community TDH-RO RO
+!
+logging trap debugging
+logging 10.10.20.10
+line con 0
+ password 7 0831434508
+ logging synchronous
+ login
+!
+line aux 0
+!
+line vty 0 4
+ access-class MGMT-SSH in
+ logging synchronous
+ login local
+ transport input ssh
+line vty 5 15
+ access-class MGMT-SSH in
+ logging synchronous
+ login local
+ transport input ssh
+!
+!
+!
+ntp master 2
+!
+end

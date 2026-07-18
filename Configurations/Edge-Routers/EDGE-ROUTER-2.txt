@@ -1,0 +1,130 @@
+Building configuration...
+
+Current configuration : 1979 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname R-EDGE-2
+!
+!
+!
+enable secret 5 $1$mERr$z4/YC2WlSjMqYvhjW1Uf11
+!
+!
+!
+clock timezone CEST 2
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+username poka privilege 15 secret 5 $1$mERr$ffGNfqfnZBari/IS.0hAh.
+!
+!
+license udi pid CISCO2911/K9 sn FTX15244T1H-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+no ip domain-lookup
+ip domain-name tdh.local
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ description INSIDE-TO-SW-CORE-2
+ ip address 10.255.255.6 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ description OUTSIDE-TO-R-ISP
+ ip address 198.51.100.2 255.255.255.252
+ ip nat outside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description INTER-EDGE-TRANSIT-TO-R-EDGE-1
+ ip address 10.255.254.2 255.255.255.252
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 10
+ router-id 22.22.22.22
+ log-adjacency-changes
+ passive-interface default
+ no passive-interface GigabitEthernet0/0
+ network 10.255.255.4 0.0.0.3 area 0
+ default-information originate
+!
+ip nat inside source list 10 interface GigabitEthernet0/1 overload
+ip classless
+ip route 0.0.0.0 0.0.0.0 198.51.100.1 
+ip route 0.0.0.0 0.0.0.0 10.255.254.1 5
+!
+ip flow-export version 9
+!
+!
+access-list 10 permit 10.10.0.0 0.0.255.255
+ip access-list standard MGMT-SSH
+ permit 10.10.170.0 0.0.0.255
+!
+banner login ^CAUTHORISED ACCESS ONLY: TAIN DISTRICT HOSPITAL.^C
+!
+!
+!
+snmp-server community TDH-RO RO
+!
+logging trap debugging
+logging 10.10.20.10
+line con 0
+ password 7 0831434508
+ logging synchronous
+ login
+!
+line aux 0
+!
+line vty 0 4
+ access-class MGMT-SSH in
+ logging synchronous
+ login local
+ transport input ssh
+line vty 5 15
+ access-class MGMT-SSH in
+ logging synchronous
+ login local
+ transport input ssh
+!
+!
+ntp server 10.255.255.9
+!
+end
+
